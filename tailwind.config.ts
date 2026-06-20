@@ -27,7 +27,7 @@ const config: Config = {
       fontFamily: {
         sans: ["Inter", "Arial", "sans-serif"],
         heading: ["Inter", "Arial", "sans-serif"],
-        editorial: ["Newsreader", "Georgia", "serif"],
+        editorial: ["Inter", "Arial", "sans-serif"],
       },
       boxShadow: {
         soft: "0 24px 80px rgba(17, 24, 39, 0.12)",

@@ -92,6 +92,38 @@ a {
   height: 58rem;
 }
 
+.hero-editorial-glow {
+  position: absolute;
+  top: 8rem;
+  right: -11rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 999px;
+  background: rgba(241, 152, 133, 0.12);
+  filter: blur(5rem);
+  pointer-events: none;
+}
+
+.hero-word-portrait {
+  position: relative;
+  display: inline-block;
+  width: clamp(3.5rem, 5.5vw, 5.75rem);
+  height: clamp(3.5rem, 5.5vw, 5.75rem);
+  margin-right: 0.12em;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.16);
+  transform: rotate(-5deg) translateY(0.06em);
+}
+
+.hero-word-portrait-small {
+  width: clamp(3.1rem, 4.9vw, 5rem);
+  height: clamp(3.1rem, 4.9vw, 5rem);
+  margin-right: 0.16em;
+  transform: rotate(6deg) translateY(0.08em);
+}
+
 .reason-card::after {
   position: absolute;
   top: 0;

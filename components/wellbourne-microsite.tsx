@@ -376,6 +376,7 @@ export function WellbourneMicrosite() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCost, setActiveCost] = useState(1);
   const [activeRecoveryCategory, setActiveRecoveryCategory] = useState("All guides");
+  const reduceMotion = useReducedMotion();
 
   const visibleRecoveryArticles =
     activeRecoveryCategory === "All guides"
@@ -457,128 +458,188 @@ export function WellbourneMicrosite() {
         ) : null}
       </header>
 
-      <section className="relative min-h-[880px] overflow-hidden bg-porcelain pt-32 lg:min-h-[850px] lg:pt-0">
-        <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-        <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
-        <div className="mx-auto grid min-h-[850px] max-w-[92rem] gap-12 px-5 pb-16 pt-12 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:px-10 lg:pb-14 lg:pt-36">
-          <div className="relative z-10 max-w-2xl">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
+      <section className="relative overflow-hidden bg-porcelain pb-10 pt-32 lg:pb-14 lg:pt-0">
+        <div className="hero-editorial-glow" aria-hidden="true" />
+        <div className="mx-auto grid max-w-[92rem] gap-16 px-5 pb-16 pt-10 lg:min-h-[780px] lg:grid-cols-[1.06fr_0.94fr] lg:items-center lg:gap-20 lg:px-10 lg:pb-12 lg:pt-36">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: -28, scale: 0.98 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="relative min-h-[500px] sm:min-h-[620px] lg:min-h-[610px]"
+          >
+            <motion.div
+              whileHover={reduceMotion ? undefined : { y: -5, scale: 1.008 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute -left-8 right-3 top-5 bottom-4 overflow-hidden rounded-[2.5rem] shadow-editorial sm:-left-12 sm:right-10 sm:rounded-[4rem] lg:-left-16 lg:right-0"
+            >
+              <motion.div
+                className="absolute inset-0"
+                whileHover={reduceMotion ? undefined : { scale: 1.035, y: -8 }}
+                transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Image
+                  src="/editorial/hero-woodland-support.png"
+                  alt="Two people walking and talking through a sunlit woodland"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 95vw, 52vw"
+                  className="object-cover object-[54%_center]"
+                />
+              </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-tr from-graphite/20 via-transparent to-white/10" />
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-graphite/22 to-transparent" />
+            </motion.div>
+
+            <motion.div
+              animate={reduceMotion ? undefined : { y: [0, -7, 0] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -left-4 top-0 z-10 max-w-[250px] rounded-[1.35rem] border border-white/90 bg-white/80 p-4 shadow-[0_22px_55px_rgba(17,24,39,0.18)] backdrop-blur-2xl sm:-left-8 sm:top-7 lg:-left-12"
+            >
+              <p className="text-sm font-extrabold text-graphite">Medically supervised detox</p>
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-graphite/70">
+                <Check className="h-3.5 w-3.5 text-brand-2" /> Consultant-led care
+              </p>
+            </motion.div>
+            <motion.div
+              animate={reduceMotion ? undefined : { y: [0, 8, 0] }}
+              transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut", delay: 0.7 }}
+              className="absolute -right-4 top-[38%] z-10 rounded-[1.35rem] border border-white/90 bg-white/80 p-4 shadow-[0_22px_55px_rgba(17,24,39,0.18)] backdrop-blur-2xl sm:-right-7 lg:-right-12"
+            >
+              <p className="text-sm font-extrabold text-graphite">One-to-one therapy</p>
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-graphite/70">
+                <Check className="h-3.5 w-3.5 text-brand-2" /> Tailored support
+              </p>
+            </motion.div>
+            <motion.div
+              animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+              className="absolute -bottom-4 left-[3%] z-10 hidden rounded-[1.35rem] border border-white/90 bg-white/80 p-4 shadow-[0_22px_55px_rgba(17,24,39,0.18)] backdrop-blur-2xl sm:block lg:-bottom-7 lg:left-0"
+            >
+              <p className="text-sm font-extrabold text-graphite">Residential rehabilitation</p>
+              <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-graphite/70">
+                <Check className="h-3.5 w-3.5 text-brand-2" /> Structured recovery plans
+              </p>
+            </motion.div>
+          </motion.div>
+
+          <div className="relative z-10 lg:pl-2">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="editorial-kicker text-brand-2"
+              className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand-soft/65 px-4 py-2 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-brand-ink"
             >
-              Your guide to alcohol rehab in the UK
-            </motion.p>
+              <span className="h-2 w-2 rounded-full bg-brand" />
+              Private alcohol rehab in the UK
+            </motion.div>
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-editorial text-[clamp(4rem,7.3vw,7.4rem)] leading-[0.84] tracking-[-0.06em]"
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-7 font-editorial text-[clamp(3.9rem,6.1vw,6.6rem)] font-extrabold leading-[0.88] tracking-[-0.07em]"
             >
-              Finding the right{" "}
-              <span className="text-brand-2">alcohol rehab</span>{" "}
-              in the UK.
+              Finding the
+              <br />
+              <span className="inline-flex items-center">
+                <span className="hero-word-portrait">
+                  <Image
+                    src="/editorial/hero-circle-support.png"
+                    alt=""
+                    fill
+                    sizes="90px"
+                    className="object-cover object-[38%_42%]"
+                  />
+                </span>
+                <span className="text-brand-2">right</span>
+              </span>{" "}
+              place
+              <br />
+              for{" "}
+              <span className="inline-flex items-center">
+                <span className="hero-word-portrait hero-word-portrait-small">
+                  <Image
+                    src="/editorial/hero-circle-connection.png"
+                    alt=""
+                    fill
+                    sizes="80px"
+                    className="object-cover object-[32%_38%]"
+                  />
+                </span>
+                recovery.
+              </span>
             </motion.h1>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.18 }}
-              className="mt-8 max-w-xl text-lg leading-8 text-muted md:text-xl"
+              transition={{ duration: 0.7, delay: 0.22 }}
+              className="mt-8 max-w-xl text-lg font-normal leading-8 text-muted"
             >
-              Compare residential, outpatient, NHS and private alcohol rehab.
-              Learn what treatment involves, what to ask alcohol rehab centres
-              and how to choose support that fits your needs.
+              Calm, clinically led support for alcohol dependency—built around
+              the person, not just the diagnosis. Explore treatment with clear
+              guidance and complete confidentiality.
             </motion.p>
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.26 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
               className="mt-9 flex flex-col gap-3 sm:flex-row"
             >
               <a
                 href={contactUrl}
-                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-graphite px-7 font-bold text-white shadow-card transition hover:-translate-y-1 hover:bg-brand-ink"
+                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-brand px-7 font-bold text-brand-ink shadow-card transition duration-300 hover:-translate-y-1 hover:bg-[#ee8b76] hover:shadow-soft"
               >
-                Explore treatment options
+                Find the right support
                 <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
               </a>
               <a
                 href={phoneHref}
-                className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-graphite/15 bg-white/70 px-7 font-bold backdrop-blur transition hover:border-brand hover:bg-white"
+                className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-graphite/15 bg-white/65 px-7 font-bold backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:bg-white"
               >
                 <Phone className="h-5 w-5 text-brand-2" />
                 Talk confidentially
               </a>
             </motion.div>
-            <motion.div
+            <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.38 }}
-              className="mt-10 grid max-w-xl grid-cols-3 divide-x divide-graphite/10 border-y border-graphite/10 py-5"
+              transition={{ duration: 0.7, delay: 0.42 }}
+              className="mt-6 flex items-center gap-2 text-sm text-muted"
             >
-              {[
-                ["UK-wide", "options"],
-                ["NHS & private", "compared"],
-                ["Clear", "guidance"],
-              ].map(([value, label]) => (
-                <div key={value} className="px-3 first:pl-0 sm:px-6">
-                  <strong className="block font-editorial text-2xl">{value}</strong>
-                  <span className="mt-1 block text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                    {label}
-                  </span>
-                </div>
-              ))}
-            </motion.div>
+              <ShieldCheck className="h-4 w-4 text-brand-2" />
+              Confidential guidance. No pressure and no judgement.
+            </motion.p>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97, x: 24 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="relative min-h-[540px] lg:min-h-[690px]"
-          >
-            <div className="absolute inset-x-3 bottom-0 top-6 overflow-hidden rounded-[2.25rem] shadow-editorial sm:left-16 sm:right-0 sm:rounded-[3rem] lg:left-10">
-              <Image
-                src="/editorial/hero-conversation.jpg"
-                alt="Two women having a calm and confidential conversation about recovery"
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 50vw"
-                className="object-cover object-[58%_center] transition duration-[1600ms] hover:scale-[1.025]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-graphite/42 via-transparent to-white/5" />
-              <div className="absolute bottom-7 left-7 right-7 flex items-end justify-between gap-5 text-white">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">Choosing treatment</p>
-                  <p className="mt-2 max-w-sm font-editorial text-3xl leading-tight">The right alcohol rehabilitation plan starts with a careful assessment.</p>
-                </div>
-                <span className="hidden h-14 w-14 shrink-0 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur sm:grid">
-                  <ArrowRight className="h-5 w-5" />
-                </span>
-              </div>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.65 }}
-              className="absolute left-0 top-0 rounded-[1.6rem] border border-white/70 bg-white/90 p-5 shadow-soft backdrop-blur-xl"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-sage">
-                  <ShieldCheck className="h-5 w-5 text-graphite" />
-                </span>
-                <div>
-                  <strong className="block text-sm">Confidential guidance</strong>
-                  <span className="text-xs text-muted">No pressure. No judgement.</span>
-                </div>
-              </div>
-            </motion.div>
-            <div className="absolute -right-1 top-28 hidden rounded-full bg-brand px-5 py-3 text-sm font-bold shadow-card sm:block">
-              NHS · Private · Residential
-            </div>
-          </motion.div>
         </div>
+
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.45 }}
+          className="mx-auto max-w-[92rem] px-5 lg:px-10"
+        >
+          <div className="grid grid-cols-2 border-y border-graphite/10 md:grid-cols-4">
+            {[
+              ["24/7", "Clinical support"],
+              ["1-to-1", "Therapy"],
+              ["6 Beds", "Private setting"],
+              ["UK", "Admissions"],
+            ].map(([value, label], index) => (
+              <div
+                key={value}
+                className={`px-4 py-7 sm:px-7 md:py-8 ${
+                  index > 0 ? "md:border-l md:border-graphite/10" : ""
+                } ${index % 2 === 1 ? "border-l border-graphite/10" : ""} ${
+                  index > 1 ? "border-t border-graphite/10 md:border-t-0" : ""
+                }`}
+              >
+                <strong className="block text-3xl font-extrabold tracking-[-0.05em] sm:text-4xl">
+                  {value}
+                </strong>
+                <span className="mt-1.5 block text-sm text-muted">{label}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </section>
 
       <section className="relative py-24 md:py-32">

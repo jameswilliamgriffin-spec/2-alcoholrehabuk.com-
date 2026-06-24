@@ -465,7 +465,7 @@ export function WellbourneMicrosite() {
             initial={reduceMotion ? false : { opacity: 0, x: -28, scale: 0.98 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="relative min-h-[500px] sm:min-h-[620px] lg:min-h-[610px]"
+            className="relative order-2 min-h-[430px] sm:min-h-[620px] lg:order-1 lg:min-h-[610px]"
           >
             <motion.div
               whileHover={reduceMotion ? undefined : { y: -5, scale: 1.008 }}
@@ -522,7 +522,7 @@ export function WellbourneMicrosite() {
             </motion.div>
           </motion.div>
 
-          <div className="relative z-10 lg:pl-2">
+          <div className="relative z-10 order-1 lg:order-2 lg:pl-2">
             <motion.div
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -536,7 +536,7 @@ export function WellbourneMicrosite() {
               initial={reduceMotion ? false : { opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 font-editorial text-[clamp(3.9rem,6.1vw,6.6rem)] font-extrabold leading-[0.88] tracking-[-0.07em]"
+              className="mt-7 max-w-[11ch] font-editorial text-[clamp(3.2rem,13vw,4.35rem)] font-extrabold leading-[0.92] tracking-[-0.045em] sm:max-w-none sm:text-[clamp(4rem,10vw,6rem)] sm:leading-[0.9] lg:text-[clamp(4.75rem,6.1vw,6.6rem)] lg:leading-[0.88] lg:tracking-[-0.07em]"
             >
               Finding the
               <br />
@@ -843,10 +843,10 @@ export function WellbourneMicrosite() {
                   sizes="(max-width: 1024px) 100vw, 34vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-x-6 bottom-6 rounded-[1.5rem] bg-white/84 p-5 shadow-card backdrop-blur">
+                <div className="absolute inset-x-6 bottom-6 rounded-[1.5rem] bg-white/95 p-5 shadow-card backdrop-blur">
                   <div className="flex items-center gap-3">
                     <BadgeCheck className="h-6 w-6 text-brand-2" />
-                    <p className="text-sm font-semibold">If physical dependence is possible, seek medical advice before stopping alcohol suddenly.</p>
+                    <p className="text-sm font-semibold text-graphite">If physical dependence is possible, seek medical advice before stopping alcohol suddenly.</p>
                   </div>
                 </div>
               </div>

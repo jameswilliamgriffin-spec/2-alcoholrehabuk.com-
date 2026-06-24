@@ -124,6 +124,12 @@ a {
   transform: rotate(6deg) translateY(0.08em);
 }
 
+@media (max-width: 639px) {
+  .hero-word-portrait {
+    display: none;
+  }
+}
+
 .reason-card::after {
   position: absolute;
   top: 0;
